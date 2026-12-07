@@ -48,10 +48,6 @@
 }
 % \kw{} marks the short lead-in of each bullet.
 \newcommand{\kw}[1]{\textbf{#1}}
-% \workstream{} groups the bullets of one job under a product or team name.
-\newcommand{\workstream}[1]{%
-  \vspace{3pt}{\bfseries\color{ink}#1}\par\vspace{0pt}%
-}
 
 \begin{document}
 
@@ -79,14 +75,10 @@
 
 \entry{A 公司}{YYYY.MM -- YYYY.MM}
       {职位名称}{城市}
-\workstream{产品或项目名称}
 \begin{itemize}[itemsep=2.4pt]
   \item \kw{产品研发：}主导了 X 产品的设计与研发，用 A 语言实现了控制面，用 B 语言实现了核心模块。累计服务 N 个用户。
   \item \kw{性能优化：}重构了原来的慢路径，改成了新的设计，吞吐从 A 提升到 B。
   \item \kw{稳定性：}定位了一个影响客户的故障根因并修复，年度故障工单从 A 起降到 B 起。
-\end{itemize}
-\workstream{另一个产品或项目名称}
-\begin{itemize}[itemsep=2.4pt]
   \item \kw{新功能：}研发了 X 功能，让用户不用 Z 就能完成 Y。
   \item \kw{问题排查：}用 X 工具定位了线上的疑难问题，最终发现原因在 Y 组件，并推动修复。
 \end{itemize}
