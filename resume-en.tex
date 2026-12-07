@@ -1,186 +1,154 @@
-% !TEX program = xelatex
-% English resume template. Every name, date, number and detail below is a
-% placeholder. Replace them with your own.
-\documentclass[10pt,a4paper]{article}
-\usepackage{iftex}
-% XeLaTeX is the normal engine. pdfLaTeX builds an "ATS edition" for
-% resume parsers: some parsers reject the CID fonts that XeLaTeX embeds,
-% but they read the Type 1 fonts that pdfLaTeX embeds.
-\ifxetex\else
-  \def\atsmode{1}
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-\fi
-\usepackage[a4paper,top=1.2cm,bottom=1.2cm,left=1.5cm,right=1.5cm]{geometry}
+% !TEX program = pdflatex
+% English resume template in the Jake Ryan layout: Computer Modern,
+% small-caps section headings, role and date on one line, employer in
+% italics below. Every name, date, number and detail is a placeholder.
+% Build it with pdfLaTeX: the Type 1 Computer Modern fonts and
+% \pdfgentounicode give resume parsers (ATS) a text layer they can read.
+\documentclass[a4paper,11pt]{article}
 
-% ===================== Fonts =====================
-% One family for the entire document.
-\ifxetex
-  \usepackage{fontspec}
-  % Name lookup works where TeX Gyre is registered with fontconfig.
-  % Otherwise load the same OTF files by file name from the TeX tree.
-  \IfFontExistsTF{TeX Gyre Heros}{
-    \setmainfont{TeX Gyre Heros}[Ligatures=TeX]
-  }{
-    \setmainfont{texgyreheros}[
-      Extension      = .otf,
-      UprightFont    = *-regular,
-      BoldFont       = *-bold,
-      ItalicFont     = *-italic,
-      BoldItalicFont = *-bolditalic,
-      Ligatures      = TeX
-    ]
-  }
-\else
-  % The same Helvetica metrics as Type 1, so both editions break lines alike.
-  \usepackage{tgheros}
-  \renewcommand{\familydefault}{\sfdefault}
-  \providecommand{\addfontfeature}[1]{}
-\fi
-
-% ===================== Colour =====================
-\usepackage{xcolor}
-\definecolor{ink}{HTML}{111111}
-\definecolor{accent}{HTML}{1A3A6B}
-% Links need their own colour: the dark navy accent reads as black at
-% body size, so links in it do not look like links.
-\definecolor{link}{HTML}{0A66C2}
-\definecolor{muted}{HTML}{5A5A5A}
-\color{ink}
-
-\usepackage{xurl}
-\usepackage{hyperref}
-\hypersetup{
-  colorlinks=true, urlcolor=link, linkcolor=link, citecolor=link,
-  pdftitle={Your Name -- Resume}, pdfauthor={Your Name}
-}
-\Urlmuskip=0mu plus 1mu
-
-% ===================== Layout =====================
-\usepackage{tabularx}
-\usepackage{array}
-\usepackage{enumitem}
+\usepackage[a4paper,top=0.5in,bottom=0.5in,left=0.5in,right=0.5in]{geometry}
 \usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
 \usepackage{needspace}
+\usepackage{iftex}
+\ifPDFTeX
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+
+\hypersetup{pdftitle={Your Name -- Resume}, pdfauthor={Your Name}}
 
 \pagestyle{empty}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0pt}
-\clubpenalty=10000
-\widowpenalty=10000
-\brokenpenalty=10000
-\frenchspacing
-\linespread{1.06}
-
-\setlist[itemize]{
-  leftmargin=0pt, labelwidth=0pt, labelsep=0pt, itemindent=0pt, label={},
-  topsep=3.2pt, itemsep=4.0pt, parsep=0pt, partopsep=0pt
-}
 
 % ===================== Section heading =====================
 \titleformat{\section}
-  {\normalsize\bfseries\color{accent}\addfontfeature{LetterSpace=5}}
-  {}{0pt}{\MakeUppercase}
-  [\vspace{1.5pt}{\color{accent!45}\titlerule[0.7pt]}]
-\titlespacing*{\section}{0pt}{9pt}{3pt}
+  {\vspace{-4pt}\scshape\raggedright\large}
+  {}{0em}{}[\titlerule\vspace{-5pt}]
 
 % ===================== Entry helpers =====================
-% One macro for every entry, so jobs, degrees and projects look the same.
-% \entry{left title}{right title}{left subtitle}{right subtitle}
-\newcommand{\entry}[4]{%
-  \needspace{4\baselineskip}
-  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X r@{}}
-    \textbf{#1} & {\color{muted}#2} \\[0.6pt]
-    \textit{\color{muted}#3} & \textit{\color{muted}#4} \\
-  \end{tabularx}
-  \vspace{1pt}
-}
-% \kw{} marks the short lead-in of each bullet.
+% A bullet. The bold lead-in names the piece of work.
+\newcommand{\resumeItem}[1]{\item\small{#1\vspace{-2pt}}}
 \newcommand{\kw}[1]{\textbf{#1}}
+% Links are underlined, because hidelinks removes the colour that would
+% otherwise mark them as links.
+\newcommand{\ulink}[2]{\href{#1}{\underline{#2}}}
+
+% \resumeSubheading{bold left}{right}{italic left}{italic right}
+\newcommand{\resumeSubheading}[4]{%
+  \vspace{-2pt}\item
+  \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & #2 \\
+    \textit{\small #3} & \textit{\small #4} \\
+  \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=1pt, label=$\bullet$]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+% The paper title and authors under a research item. If the authors do
+% not fit on the title's last line, they move to the next line.
+\newcommand{\paper}[2]{\\{\footnotesize\itshape\hyphenpenalty=10000 #1 \hfil\penalty50\hfilneg\mbox{#2}}}
 
 \begin{document}
 
 % ===================== Header =====================
 \begin{center}
-  {\fontsize{21}{21}\selectfont\bfseries\addfontfeature{LetterSpace=3} Your Name}\\[6pt]
-  {\small\color{muted}
-    City \;\textbar\;
-    +00 0000 0000 \;\textbar\;
-    \href{mailto:you@example.com}{you@example.com} \;\textbar\;
-    \href{https://example.com/}{example.com}
-  }
+  {\Huge\bfseries Your Name} \\ \vspace{3pt}
+  \small City $|$
+  +00 0000 0000 $|$
+  \ulink{mailto:you@example.com}{you@example.com} $|$
+  \ulink{https://example.com/}{example.com} $|$
+  \ulink{https://github.com/your-name}{GitHub/your-name} $|$
+  \ulink{https://www.linkedin.com/in/your-name/}{LinkedIn/your-name}
 \end{center}
-\vspace{5pt}
-{\color{accent}\hrule height 0.9pt}
 
 % ===================== Education =====================
 \section{Education}
-\entry{University A}{Mon YYYY -- Mon YYYY}
-      {Master's degree in Your Major}{City, Country}
-\vspace{4pt}
-\entry{University B}{Mon YYYY -- Mon YYYY}
-      {Bachelor's degree in Your Major}{City, Country}
+\resumeSubHeadingListStart
+  \resumeSubheading{University A}{Mon YYYY -- Mon YYYY}
+    {Master's degree in Your Major}{City, Country}
+  \resumeSubheading{University B}{Mon YYYY -- Mon YYYY}
+    {Bachelor's degree in Your Major}{City, Country}
+\resumeSubHeadingListEnd
 
 % ===================== Experience =====================
 % Write every bullet as: what you did, how you did it, and the result as a
 % number that moved from A to B. One idea per bullet. Plain words.
 \section{Experience}
+\resumeSubHeadingListStart
 
-\entry{Company A}{Mon YYYY -- Mon YYYY}
-      {Job Title}{City, Country}
-\begin{itemize}
-  \item \kw{Product name:} led the design of the product that does X for Y users. Built the control plane in Language A and the core in Language B.
-  \item \kw{Performance:} replaced the slow path with a faster design. Throughput went from A to B.
-  \item \kw{Reliability:} found the root cause of a failure that hit customers. Fixed it, and incidents per year went from A to B.
-  \item \kw{Feature:} built feature X so that users could do Y without Z.
-  \item \kw{Debugging:} traced a hard production bug with tool X down to component Y, and shipped the fix.
-\end{itemize}
+  \resumeSubheading{Job Title}{Mon YYYY -- Mon YYYY}
+    {Company A}{City, Country}
+  \resumeItemListStart
+    \resumeItem{\kw{Product:} led the design of product X, which does Y for Z users. Built the control plane in Language A and the core in Language B. The product now serves N users.}
+    \resumeItem{\kw{Performance:} replaced the slow path with a new design. Throughput went from A to B.}
+    \resumeItem{\kw{Reliability:} found the root cause of a failure that hit customers and fixed it. Incidents per year went from A to B.}
+    \resumeItem{\kw{Feature:} built feature X so that users could do Y without Z.}
+    \resumeItem{\kw{Debugging:} traced a hard production bug with tool X down to component Y, and shipped the fix.}
+  \resumeItemListEnd
 
-\vspace{5pt}
-\entry{Company B}{Mon YYYY -- Mon YYYY}
-      {Intern Title}{City, Country}
-\begin{itemize}
-  \item \kw{Service:} built a service in Language A that connects system X to system Y.
-  \item \kw{Pipeline:} built the CI/CD pipeline that packages and releases X. Release time went from A to B.
-  \item \kw{Coverage:} extended X to support N more platforms.
-\end{itemize}
+  \resumeSubheading{Intern Title}{Mon YYYY -- Mon YYYY}
+    {Company B}{City, Country}
+  \resumeItemListStart
+    \resumeItem{\kw{Service:} built a service in Language A that connects system X to system Y.}
+    \resumeItem{\kw{Release:} built the CI/CD pipeline that packages and releases X. Release time went from A to B.}
+    \resumeItem{\kw{Coverage:} extended X to support N more platforms.}
+  \resumeItemListEnd
+
+\resumeSubHeadingListEnd
 
 % ===================== Project =====================
+% Keep the heading with its first entry, so it is not stranded at the
+% foot of a page.
 \needspace{6\baselineskip}
 \section{Project}
-
-\entry{Project Name}{\href{https://github.com/your-name/project}{github.com/your-name/project}}
-      {Your role, one-line description of the project}{}
-\begin{itemize}
-  \item \kw{Design:} designed X around idea Y, so that Z. Key metric reached N.
-  \item \kw{Real-world result:} ran it with real users or real data. Reached N users, N requests or N in volume.
-  \item \kw{Problem found and fixed:} found that X caused Y. Changed it to Z, and the metric went from A to B.
-  \item \kw{Release:} published it as package X on registry Y.
-\end{itemize}
+\resumeSubHeadingListStart
+  \resumeSubheading{Your Role}{Mon YYYY -- Present}
+    {Project Name, one-line description}{\ulink{https://github.com/your-name/project}{github.com/your-name/project}}
+  \resumeItemListStart
+    \resumeItem{\kw{Real-world result:} ran it with real users or real data. Reached N users, N requests or N in volume.}
+    \resumeItem{\kw{Design:} designed X around idea Y, so that Z. The key metric reached N.}
+    \resumeItem{\kw{Problem found and fixed:} found that X caused Y. Changed it to Z, and the metric went from A to B.}
+    \resumeItem{\kw{Release:} published it as package X on registry Y.}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
 
 % ===================== Research =====================
+% Each item states the result in one sentence. The paper title and
+% authors follow in small italics.
 \needspace{6\baselineskip}
 \section{Research}
-
-\entry{Lab or Institute}{Mon YYYY -- Mon YYYY}
-      {Your Role}{City, Country}
-\begin{itemize}
-  \item A.~Author, \textbf{Y.~Name}, B.~Author. Paper Title. Venue YYYY. One sentence on what the paper finds.
-  \item \textbf{Y.~Name}, A.~Author. Paper Title. Under review. One sentence on what the paper finds.
-\end{itemize}
+\resumeSubHeadingListStart
+\item[]\vspace{-4pt}
+\resumeItemListStart
+  \resumeItem{\kw{Research topic one:} one plain sentence on what you found.\paper{Paper Title.}{\textbf{Y.~Name}, A.~Author. Venue YYYY}}
+  \resumeItem{\kw{Research topic two:} one plain sentence on what you built and how well it works.\paper{Paper Title.}{A.~Author, \textbf{Y.~Name}. Under review}}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
 
 % ===================== Skills =====================
-\section{Skills}
-{\small
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.205\linewidth} X@{}}
-\textbf{Languages} & Language A, Language B, Language C \\
-\textbf{Systems} & Topic A, Topic B, Topic C \\
-\textbf{Tools} & Tool A, Tool B, Tool C \\
-\textbf{Databases} & Database A, Database B \\
-\end{tabularx}}
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{\item{
+    \textbf{Languages}: Language A, Language B, Language C \\
+    \textbf{Systems}: Topic A, Topic B, Topic C \\
+    \textbf{Tools}: Tool A, Tool B, Tool C \\
+    \textbf{Databases}: Database A, Database B
+  }}
+\end{itemize}
 
 % ===================== Honours =====================
 \section{Honours}
-{\small Award Name (YYYY) \;\textbar\; Scholarship Name (YYYY)}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{\item{Award Name (YYYY) $|$ Scholarship Name (YYYY)}}
+\end{itemize}
 
 \end{document}

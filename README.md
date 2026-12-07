@@ -7,24 +7,24 @@ Every name, date, number and detail in these files is a placeholder.
 
 | File | Edition |
 | --- | --- |
-| `resume-en.tex` → `resume-en.pdf` | English |
+| `resume-en.tex` → `resume-en.pdf` | English (Jake Ryan layout) |
 | `resume-zh.tex` → `resume-zh.pdf` | Chinese |
 
 ## Build
 
-Use XeLaTeX. [Tectonic](https://tectonic-typesetting.github.io/) is the
-easiest way to get it:
+Build the English file with pdfLaTeX and the Chinese file with XeLaTeX.
+[Tectonic](https://tectonic-typesetting.github.io/) builds both:
 
 ```bash
 tectonic -X compile resume-en.tex
 tectonic -X compile resume-zh.tex
 ```
 
-On Overleaf, upload the whole folder and set the compiler to XeLaTeX.
+On Overleaf, upload the whole folder. Set the compiler to pdfLaTeX for
+`resume-en.tex` and to XeLaTeX for `resume-zh.tex`.
 
-The English file also builds with pdfLaTeX. Some resume parsers (ATS)
-reject the fonts that XeLaTeX embeds, so use a pdfLaTeX build for those
-upload forms.
+A pdfLaTeX build gives resume parsers (ATS) a text layer that they can
+read. Some parsers reject the fonts that XeLaTeX embeds.
 
 ## How to use it with an AI assistant
 
@@ -42,6 +42,8 @@ upload forms.
 
 ## Credits
 
+- The English layout follows
+  [Jake Ryan's resume template](https://github.com/jakegut/resume) (MIT).
 - The Chinese layout in `resume.cls` is adapted from
   [hijiangtao/resume](https://github.com/hijiangtao/resume) (MIT).
 - `fonts/SourceHanSansSC` is Source Han Sans by Adobe, under the SIL Open
