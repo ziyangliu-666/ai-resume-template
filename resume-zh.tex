@@ -1,0 +1,134 @@
+% !TEX program = xelatex
+%
+% Chinese resume template. Every name, date, number and detail below is a
+% placeholder. Replace them with your own.
+\documentclass{resume}
+\usepackage[UTF8,scheme=plain]{ctex}
+
+% ===================== Fonts =====================
+% The repository bundles Source Han Sans (SIL Open Font License), so local
+% and Overleaf builds use the same glyphs and real Regular/Bold weights.
+\setmainfont{SourceHanSansCN}[
+  Path=fonts/SourceHanSansSC/,
+  Extension=.otf,
+  UprightFont=*-Regular,
+  BoldFont=*-Bold,
+  Ligatures=TeX
+]
+\setCJKmainfont{SourceHanSansCN}[
+  Path=fonts/SourceHanSansSC/,
+  Extension=.otf,
+  UprightFont=*-Regular,
+  BoldFont=*-Bold
+]
+
+% ===================== Colour =====================
+\definecolor{ink}{HTML}{111111}
+\definecolor{accent}{HTML}{1A3A6B}
+\definecolor{link}{HTML}{0A66C2}
+\definecolor{muted}{HTML}{5A5A5A}
+\color{ink}
+
+\usepackage{xurl}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true, urlcolor=link, linkcolor=link, citecolor=link,
+  pdftitle={Resume}, pdfauthor={Your Name}
+}
+\Urlmuskip=0mu plus 1mu
+
+% ===================== Entry helpers =====================
+% \entry{left title}{right title}{left subtitle}{right subtitle}
+%
+% Subtitles are upright, not italic: Chinese type has no italic, and a
+% synthetic slant reads as a rendering fault.
+\newcommand{\entry}[4]{%
+  \datedsubsection{\textbf{#1}，{\color{muted}#3}%
+    \if\relax\detokenize{#4}\relax\else，{\color{muted}#4}\fi}{\color{muted}#2}%
+}
+% \kw{} marks the short lead-in of each bullet.
+\newcommand{\kw}[1]{\textbf{#1}}
+% \workstream{} groups the bullets of one job under a product or team name.
+\newcommand{\workstream}[1]{%
+  \vspace{3pt}{\bfseries\color{ink}#1}\par\vspace{0pt}%
+}
+
+\begin{document}
+
+% ===================== Header =====================
+{\hypersetup{urlcolor=ink}%
+\noindent\begin{tabularx}{\linewidth}{@{}X r@{}}
+  {\fontsize{24}{28}\selectfont\bfseries 你的名字}\hspace{10pt}{\color{muted}\fontsize{12}{14}\selectfont Your Name}
+  & \parbox[b]{0.42\linewidth}{\raggedleft\small 000 0000 0000\\
+      \href{mailto:you@example.com}{you@example.com}\\
+      \href{https://example.com/}{example.com}}
+\end{tabularx}}
+\vspace{-2pt}
+
+% ===================== Education =====================
+\section{教育经历}
+\entry{A 大学}{YYYY.MM -- YYYY.MM}
+      {专业名称 硕士}{城市}
+\entry{B 大学}{YYYY.MM -- YYYY.MM}
+      {专业名称 学士}{城市}
+
+% ===================== Experience =====================
+% Write every bullet as: what you did, how you did it, and the result as a
+% number that moved from A to B. One idea per bullet. Plain words.
+\section{工作经历}
+
+\entry{A 公司}{YYYY.MM -- YYYY.MM}
+      {职位名称}{城市}
+\workstream{产品或项目名称}
+\begin{itemize}[itemsep=2.4pt]
+  \item \kw{产品研发：}主导了 X 产品的设计与研发，用 A 语言实现了控制面，用 B 语言实现了核心模块。累计服务 N 个用户。
+  \item \kw{性能优化：}重构了原来的慢路径，改成了新的设计，吞吐从 A 提升到 B。
+  \item \kw{稳定性：}定位了一个影响客户的故障根因并修复，年度故障工单从 A 起降到 B 起。
+\end{itemize}
+\workstream{另一个产品或项目名称}
+\begin{itemize}[itemsep=2.4pt]
+  \item \kw{新功能：}研发了 X 功能，让用户不用 Z 就能完成 Y。
+  \item \kw{问题排查：}用 X 工具定位了线上的疑难问题，最终发现原因在 Y 组件，并推动修复。
+\end{itemize}
+
+\vspace{5pt}
+\entry{B 公司}{YYYY.MM -- YYYY.MM}
+      {实习职位名称}{城市}
+\begin{itemize}[itemsep=2.8pt]
+  \item \kw{服务开发：}用 A 语言研发了集成服务，把 X 系统接入了 Y 系统。
+  \item \kw{打包与发布：}搭建了 X 的 CI/CD 流程，发布时间从 A 缩短到 B。
+  \item \kw{兼容性：}把 X 扩展到了 N 个新平台。
+\end{itemize}
+
+% ===================== Projects =====================
+\section{项目经历}
+
+\entry{项目名称}{YYYY.MM -- 至今}
+      {你的角色，一句话介绍项目}{\href{https://github.com/your-name/project}{GitHub}}
+\begin{itemize}
+  \item \kw{真实成果：}项目在真实场景中运行，达到了 N 个用户、N 次请求或 N 的规模。
+  \item \kw{架构设计：}围绕 Y 的思路设计了 X，使得 Z。关键指标达到 N。
+  \item \kw{问题排查：}发现了 X 导致 Y，改成 Z 之后，指标从 A 降到 B。
+  \item \kw{发布：}把项目以 X 包的形式发布到了 Y 平台。
+\end{itemize}
+
+% ===================== Research =====================
+\needspace{6\baselineskip}
+\section{研究经历}
+
+\begin{itemize}
+  \item \kw{研究主题一：}用一句大白话说清楚你发现了什么、结论是什么。\\{\color{muted}Paper Title. \hfil\penalty50\hfilneg\mbox{A.~Author, \textbf{Y.~Name}，会议名称 YYYY}}
+  \item \kw{研究主题二：}用一句大白话说清楚你做了什么、效果如何。\\{\color{muted}Paper Title. \hfil\penalty50\hfilneg\mbox{\textbf{Y.~Name}，在投}}
+\end{itemize}
+
+% ===================== Skills =====================
+\section{技能与荣誉}
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.165\linewidth} X@{}}
+\textbf{编程语言} & 语言 A、语言 B、语言 C \\
+\textbf{系统} & 方向 A、方向 B、方向 C \\
+\textbf{工具} & 工具 A、工具 B、工具 C \\
+\textbf{荣誉} & 奖项名称（YYYY）、奖学金名称（YYYY） \\
+\end{tabularx}}
+
+\end{document}
